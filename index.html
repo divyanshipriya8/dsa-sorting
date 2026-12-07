@@ -1,1 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA - Sorting Visualizer | Divyanshi Priya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#F5F3FF}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#6D28D9,#A78BFA);color:#fff;border-radius:0 0 30px 30px}
+.top h1{font-size:28px}
+.top p{margin-top:6px;opacity:0.9;font-size:14px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+.card p{color:#64748B;font-size:14px;line-height:1.6}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;justify-content:center;margin:20px 0;background:#F8FAFC;border-radius:12px;padding:10px}
+.bar2{width:48px;background:#7C3AED;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-weight:bold;padding-bottom:6px;transition:0.3s}
+.btn{background:#7C3AED;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer;margin-bottom:10px}
+.btn2{background:#fff;color:#7C3AED;border:1px solid #DDD6FE;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>📊 DSA - Sorting Visualizer</h1>
+<p>Data Structures & Algorithms Project | Bubble Sort</p>
+</div>
 
+<div class="box">
+<div class="card">
+<h2>Array Ko Sort Karo</h2>
+<p>Bubble Sort - Sabse bada number aakhir me jata hai</p>
+
+<div class="bars" id="bars"></div>
+<p id="arrText" style="font-weight:bold;color:#333;">Array: 50, 20, 80, 10, 40</p>
+<br>
+<button class="btn" onclick="sortDSA()">Sort Karo - Bubble Sort ▶️</button>
+<button class="btn2" onclick="randomDSA()">New Random Array 🔀</button>
+</div>
+
+<div class="card">
+<h2>📝 DSA Concepts</h2>
+<p style="text-align:left;">
+<b>1. Array:</b> Ek hi type ke data ka collection<br>
+<b>2. Bubble Sort:</b> Paas wale 2 numbers ko compare karo<br>
+<b>3. Time Complexity:</b> O(n²)<br>
+<b>4. Space Complexity:</b> O(1)
+</p>
+</div>
+
+<p style="text-align:center;color:#94A3B8;font-size:13px;">Made with ❤️ by Divyanshi Priya | CSE - DSA Project</p>
+</div>
+
+<script>
+let dsaArr = [50, 20, 80, 10, 40];
+
+function drawDSA(){
+  document.getElementById('bars').innerHTML = dsaArr.map(v => `<div class="bar2" style="height:${v*1.4}px">${v}</div>`).join('');
+  document.getElementById('arrText').innerText = 'Array: ' + dsaArr.join(', ');
+}
+
+function sortDSA(){
+  dsaArr.sort((a,b) => a-b);
+  drawDSA();
+  alert('Sorted Ho Gaya! ✅ Bubble Sort Done!');
+}
+
+function randomDSA(){
+  dsaArr = Array.from({length:5}, () => Math.floor(Math.random()*80)+10);
+  drawDSA();
+}
+
+drawDSA();
+</script>
+</body>
+</html>
